@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Report | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+   <script src="https://cdn.jsdelivr.net/npm/qz-tray@2.2.5/qz-tray.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+  <%- include('partials/navbar.ejs') %>
+  
+  <!-- view -->
+<div id="detailsOverlay" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-300">
+  <div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl relative p-6 overflow-y-auto max-h-[90vh] transform transition-transform duration-300 scale-95 opacity-0">
+    <!-- Close button -->
+    <button onclick="closeDetails()" class="absolute top-4 right-4 text-gray-500 hover:text-red-500 text-2xl bg-gray-100 hover:bg-gray-200 rounded-full w-8 h-8 flex items-center justify-center transition-colors duration-200">
+      <i class="fas fa-times"></i>
+    </button>
+    <!-- Content goes here -->
+    <div id="detailsContainer" class="p-1"></div>
+  </div>
+</div>
+
+
+   <!-- Main Content -->
+   <main class="flex-1 p-6 bg-white min-h-screen overflow-auto">
+      <h1 class="text-2xl font-bold mb-6 text-center " >Purchase Report Today</h1>
+      
+      
+
+      <!-- Report Table -->
+      <section class="my-4 overflow-x-auto">
+        <table id="viewTable" class="min-w-full border-collapse border border-gray-300">
+          
+          <tbody id="reportTableBody" class="bg-white"></tbody>
+        </table>
+      </section>
+    </main>
+  
+  
+    <script src="./script/logout.js"></script>
+    <script src="./script/validation.js" defer></script>
+    <script src="./script/purchaseReports.js"></script>
+</body>
+</html>

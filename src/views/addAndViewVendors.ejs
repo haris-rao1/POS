@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Vendor Management | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+<%- include('partials/navbar.ejs') %>
+
+  <h1 class="text-3xl font-bold mt-2 mb-6 text-center text-gray-800">Vendor Management</h1>
+
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Add Vendor Form -->
+    <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
+      <h2 class="text-xl font-semibold mb-4 text-gray-700">Add Vendor</h2>
+
+      <div id="vendorStatus" class="text-sm text-gray-600 mb-3"></div>
+      <form id="vendorForm" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+
+        <input type="text" id="contact1" placeholder="Contact Number" required autocomplete="off"
+          class="border border-gray-300 px-3 py-2 rounded-xl w-full focus:ring-2 focus:ring-blue-500" 
+          oninput="searchVendor(event)" />
+
+        <input type="text" id="vendorName" placeholder="Vendor Name" required autocomplete="off"
+          class="border border-gray-300 px-3 py-2 rounded-xl w-full focus:ring-2 focus:ring-blue-500" />
+
+        <input type="text" id="address" placeholder="Vendor Address"  autocomplete="off"
+          class="border border-gray-300 px-3 py-2 rounded-xl w-full focus:ring-2 focus:ring-blue-500" />
+
+        <input type="number" id="balance" placeholder="Pending Balance"  autocomplete="off" value="0"
+          class="border border-gray-300 px-3 py-2 rounded-xl w-full focus:ring-2 focus:ring-blue-500" />
+
+
+        <button type="submit"
+          class="col-span-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition shadow">
+          Add Vendor
+        </button>
+
+      </form>
+    </div>
+
+    <!-- PDF Button -->
+    <div class="flex justify-end">
+      <button id="downloadPDF"
+        class="bg-red-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-red-700 transition shadow">
+        Download PDF
+      </button>
+    </div>
+
+    <!-- View Vendors -->
+    <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
+      <h2 class="text-xl font-semibold mb-4 text-gray-700">All Vendors</h2>
+
+      <!-- Search Inputs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <input type="text" id="searchName" placeholder="Search by Name" autocomplete="off"
+          class="border border-gray-300 px-3 py-2 rounded-xl w-full focus:ring-2 focus:ring-blue-500">
+
+        <input type="text" id="searchContact" placeholder="Search by Contact" autocomplete="off"
+          class="border border-gray-300 px-3 py-2 rounded-xl w-full focus:ring-2 focus:ring-blue-500">
+
+        <input type="number" id="searchBalance" placeholder="Search by Balance" autocomplete="off"
+          class="border border-gray-300 px-3 py-2 rounded-xl w-full focus:ring-2 focus:ring-blue-500">
+      </div>
+
+      <div id="totalBalance" class="font-bold text-red-600 mb-3"></div>
+
+      <!-- Vendor Table -->
+      <div class="overflow-x-auto rounded-xl border border-gray-300">
+        <table id="viewVendorTable" class="min-w-full text-sm">
+          <thead class="bg-gray-100 text-gray-700">
+            <tr>
+              <th class="p-3 border">Name</th>
+              <th class="p-3 border">Contact</th>
+              <th class="p-3 border">Address</th>
+              <th class="p-3 border">Pending Balance</th>
+              <th class="p-3 border">Statement</th>
+              <th class="p-3 border print:hidden">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="vendorTableBody" class="divide-y divide-gray-200">
+            <!-- JS Fills Here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./script/addAndViewVendors.js"></script>
+  <script src="./script/validation.js" defer></script>
+
+</body>
+
+</html>

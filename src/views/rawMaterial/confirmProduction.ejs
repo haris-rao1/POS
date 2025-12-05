@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Production | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex">
+
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('../partials/rawMaterialNavbar.ejs') %>
+    <button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 sm:p-6 bg-white min-h-screen overflow-auto">
+
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+      <h2 class="text-2xl sm:text-3xl font-bold text-red-700">Pending Production Tickets</h2>
+      <a href="/rawMaterial/productionTicket" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg">
+        + Create New Ticket
+      </a>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex gap-2 mb-6">
+      <button class="status-filter px-4 py-2 rounded-lg bg-orange-600 text-white" data-status="pending">Pending</button>
+      <button class="status-filter px-4 py-2 rounded-lg bg-gray-300 text-gray-700" data-status="confirmed">Confirmed</button>
+      <button class="status-filter px-4 py-2 rounded-lg bg-gray-300 text-gray-700" data-status="cancelled">Cancelled</button>
+      <button class="status-filter px-4 py-2 rounded-lg bg-gray-300 text-gray-700" data-status="">All</button>
+    </div>
+
+    <!-- Tickets List -->
+    <div id="ticketsList" class="space-y-4">
+      <!-- Dynamic tickets will be loaded here -->
+      <p class="text-gray-500 text-center py-8">Loading tickets...</p>
+    </div>
+
+  </main>
+
+  <!-- Ticket Detail Modal -->
+  <div id="ticketModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-bold text-gray-800">Ticket #<span id="modalTicketNumber"></span></h3>
+          <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+        </div>
+        
+        <!-- Target Product -->
+        <div class="bg-green-50 p-4 rounded-lg mb-4">
+          <h4 class="font-semibold text-green-800 mb-2">Target Product (Will be Added to Stock)</h4>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <p><span class="text-gray-600">Product:</span> <span id="modalTargetProduct" class="font-medium"></span></p>
+            <p><span class="text-gray-600">Quantity:</span> <span id="modalTargetQuantity" class="font-medium"></span></p>
+            <p><span class="text-gray-600">Total Sub Units:</span> <span id="modalTargetSubQty" class="font-medium"></span></p>
+            <p><span class="text-gray-600">Cost/Unit:</span> <span id="modalTargetCost" class="font-medium"></span></p>
+          </div>
+        </div>
+
+        <!-- Raw Materials -->
+        <div class="bg-red-50 p-4 rounded-lg mb-4">
+          <h4 class="font-semibold text-red-800 mb-2">Raw Materials (Will be Deducted from Stock)</h4>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b">
+                <th class="text-left py-1">Material</th>
+                <th class="text-center py-1">Sub Qty</th>
+                <th class="text-right py-1">Cost</th>
+              </tr>
+            </thead>
+            <tbody id="modalRawMaterials">
+            </tbody>
+            <tfoot class="font-semibold border-t">
+              <tr>
+                <td colspan="2" class="py-2">Total Cost:</td>
+                <td class="text-right" id="modalTotalCost"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div> 
+
+        <!-- Notes -->
+        <div id="modalNotesSection" class="bg-gray-50 p-4 rounded-lg mb-4 hidden">
+          <h4 class="font-semibold text-gray-700 mb-2">Notes</h4>
+          <p id="modalNotes" class="text-sm text-gray-600"></p>
+        </div>
+
+        <!-- Sale Prices Section (Only for pending tickets) -->
+        <div id="salePricesSection" class="bg-blue-50 p-4 rounded-lg mb-4">
+          <h4 class="font-semibold text-blue-800 mb-3">Set Sale Prices (per piece)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Price 1 *</label>
+              <input type="number" id="salePrice1" min="0" required
+                class="w-full px-2 py-1 border rounded text-sm focus:ring-2 focus:ring-blue-500" placeholder="0">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Price 2</label>
+              <input type="number" id="salePrice2" min="0"
+                class="w-full px-2 py-1 border rounded text-sm focus:ring-2 focus:ring-blue-500" placeholder="0">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Price 3</label>
+              <input type="number" id="salePrice3" min="0"
+                class="w-full px-2 py-1 border rounded text-sm focus:ring-2 focus:ring-blue-500" placeholder="0">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Price 4</label>
+              <input type="number" id="salePrice4" min="0"
+                class="w-full px-2 py-1 border rounded text-sm focus:ring-2 focus:ring-blue-500" placeholder="0">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-600 mb-1">Price 5</label>
+              <input type="number" id="salePrice5" min="0"
+                class="w-full px-2 py-1 border rounded text-sm focus:ring-2 focus:ring-blue-500" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Meta Info -->
+        <div class="text-sm text-gray-500 mb-4">
+          <p>Created by: <span id="modalCreatedBy"></span></p>
+          <p>Created at: <span id="modalCreatedAt"></span></p>
+          <p id="modalConfirmedInfo" class="hidden">Confirmed by: <span id="modalConfirmedBy"></span> at <span id="modalConfirmedAt"></span></p>
+        </div>
+
+        <!-- Actions -->
+        <div id="modalActions" class="flex gap-3">
+          <button id="confirmTicketBtn" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-semibold">
+            ✓ Confirm Production
+          </button>
+          <button id="printTicketBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold">
+            🖨️ Print Ticket
+          </button>
+          <button id="cancelTicketBtn" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-semibold">
+            ✗ Cancel Ticket
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="../script/rawMaterial/confirmProduction.js"></script>
+  <script src="../script/logout.js"></script>
+  <script src="../script/validation.js"></script>
+
+</body>
+</html>

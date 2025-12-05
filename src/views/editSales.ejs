@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Sales | SoftLogic Lab</title>
+
+  <link rel="stylesheet" href="/output.css" />
+  <link rel="stylesheet" href="/extraStylingClasses.css" />
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+  <!-- Navbar -->
+  <%- include('partials/navbar.ejs') %>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+
+  <!-- Left 3/4 (on mobile full width) -->
+  <div class="col-span-1 md:col-span-3 max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-3 space-y-2">
+
+    <h1 class="text-2xl md:text-3xl font-bold text-center text-red-700 mb-4">Edit Sales</h1>
+
+    <!-- Customer Info -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div class="relative">
+        <label class="label" for="customerName">Customer Name</label>
+        <input type="text" id="customerName" name="customerName" placeholder="Search customer..." autocomplete="off" readonly
+          oninput="handleInput(event)" class="inputField w-full"/>
+        <ul id="suggestionList"
+          class="absolute z-10 w-full bg-white border border-gray-200 rounded-xl mt-1 shadow-md hidden max-h-60 overflow-y-auto">
+        </ul>
+      </div>
+
+      <div>
+        <label class="label" for="contact1">Contact Number</label>
+        <input type="text" id="contact1" autocomplete="off" readonly class="inputField w-full"/>
+      </div>
+      
+    </div>
+
+    <!-- Product Form -->
+    <form id="sales-form" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex-1 w-full">
+        <label class="label">Barcode</label>
+        <input type="text" id="barcode" name="barcode" data-nav="true" placeholder="Scan barcode" 
+          autocomplete="off" class="inputField w-full"/>
+         <p class="min-h-[1.25rem]">&nbsp;</p>
+      </div>
+
+      <div class="flex-1 w-full">
+        <label class="label">Item Name</label>
+        <input type="text" id="productName" name="productName" data-nav="true" placeholder="Enter item name" required
+          autocomplete="off" class="inputField w-full"/>
+        <ul id="suggestionsList"
+          class="suggestions-list absolute  bg-white border border-gray-200 rounded-lg shadow-md mt-1 max-h-40 overflow-y-auto">
+        </ul>
+        <p id="stockAvailable" class="text-sm text-red-700 min-h-[1.25rem]"></p>
+      </div>
+
+      <div class="flex gap-2 w-full sm:w-auto">
+        <div class="flex-1">
+          <label class="label" id="primaryUnitLabel">Primary Unit</label>
+          <input type="number" id="primaryUnitValue" name="primaryUnitValue" data-nav="true" min="0" class="inputField w-full" value="1"/>
+           <p class="min-h-[1.25rem]">&nbsp;</p>
+        </div>
+        <div class="flex-1">
+          <label class="label" id="secondaryUnitLabel">Secondary Unit</label>
+          <input type="number" id="secondaryUnitValue" name="secondaryUnitValue" data-nav="true" min="0" class="inputField w-full" value="0"/>
+           <p class="min-h-[1.25rem]">&nbsp;</p>
+        </div>
+      </div>
+
+      <div class="flex-1">
+        <label class="label">Sale Price</label>
+        <input type="number" id="salePriceSubUnit" name="salePriceSubUnit" data-nav="true" min="0" required
+          placeholder="Enter price" class="inputField w-full"/>
+        <p id="lastPrice" class="text-sm text-red-700 min-h-[1.25rem]"></p>
+      </div>
+
+      <input type="number" id="conversionRate" required hidden />
+      <input type="number" id="costPriceSubUnit" required hidden />
+      <input type="text" id="primaryUnit" hidden />
+      <input type="text" id="secondaryUnit" hidden />
+
+      <button type="submit" hidden></button>
+    </form>
+
+    <!-- Product List -->
+    <div class="bg-gray-50 p-4 rounded-lg shadow-md overflow-x-auto">
+      <h2 class="text-xl font-bold mb-4 text-red-700">Products Details</h2>
+
+      <div class="flex min-w-max justify-between bg-gray-300 font-bold text-gray-800 p-2 rounded">
+        <span class="w-1/5 text-center">Name</span>
+        <span class="w-1/5 text-center">Qty</span>
+        <span class="w-1/5 text-center">Rate</span>
+        <span class="w-1/5 text-center">Amount</span>
+        <span class="w-1/5 text-center">Delete</span>
+      </div>
+
+      <ul id="productList" class="space-y-2 mt-2"></ul>
+    </div>
+  </div>
+
+  <!-- Right 1/4 (mobile full width below left) -->
+  <div class="col-span-1 md:col-span-1 space-y-2 p-2 max-w-md mx-auto md:mx-0">
+
+    <div class="flex flex-col sm:flex-row gap-2">
+      <div class="flex-1">
+        <label class="label" for="priceGroup">Price Group</label>
+        <select id="priceGroup" required class="inputField w-full">
+          <option value="group1">Group 1</option>
+          <option value="group2">Group 2</option>
+          <option value="group3">Group 3</option>
+          <option value="group4">Group 4</option>
+          <option value="group5">Group 5</option>
+        </select>
+      </div>
+
+      <div class="flex-1">
+        <label class="label" for="dateOfSale">Date of Sale</label>
+        <input type="date" id="dateOfSale" required class="inputField w-full"/>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+      <div>
+        <label class="label" for="totalSoldAmount">Current Bill</label>
+        <input type="number" id="totalSoldAmount" readonly class="inputField w-full"/>
+      </div>
+
+      <div>
+        <label class="label" for="previousBalance">Prev Balance</label>
+        <input type="number" id="previousBalance" autocomplete="off" readonly class="inputField w-full"/>
+      </div>
+
+      <div>
+        <label class="label" for="totalBill">Total Bill</label>
+        <input type="number" id="totalBill" autocomplete="off" readonly class="inputField w-full"/>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div>
+        <label class="label" for="paidAmount">Paid</label>
+        <input type="number" data-nav="true" id="paidAmount" autocomplete="off" required placeholder="Enter Paid Amount" class="inputField w-full"/>
+      </div>
+
+      <div>
+        <label class="label" for="discount">Discount</label>
+        <input type="number" data-nav="true" id="discount" autocomplete="off" required placeholder="Enter Discount" class="inputField w-full"/>
+      </div>
+
+      <div>
+        <label class="label" for="remaining">Remaining</label>
+        <input type="number" readonly id="remaining" autocomplete="off" class="inputField w-full"/>
+      </div>
+    </div>
+
+    <div>
+      <label class="label" for="remarks">Remarks</label>
+      <textarea id="remarks" autocomplete="off" placeholder="Enter Remarks" class="inputField w-full"></textarea>
+    </div>
+    
+    <button id="editSaleBtn" class="w-full bg-red-600 text-white py-4 rounded-lg shadow hover:bg-red-700 transition text-2xl md:text-3xl">
+      Update
+    </button>
+
+  </div>
+</div>
+
+  <script src="./script/validation.js"></script>
+  <script src="./script/editSales.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/searchList/getStockList.js"></script>
+  <script src="./script/searchList/getCustomerList.js"></script>
+</body>
+</html>

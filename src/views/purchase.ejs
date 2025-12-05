@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Form | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+  <%- include('partials/navbar.ejs') %>
+
+  <main class=" px-2 py-1 space-y-10 mx-auto">
+    <h2 class="text-2xl font-bold mb-4 text-center">Add New Purchase</h2>
+
+    <form id="purchaseForm" method="POST">
+
+      <!-- Supplier Info -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+        <div>
+          <label for="supplierName" class="label">Supplier Name</label>
+          <input type="text" id="supplierName" data-nav="true"  name="supplierName"
+            class="inputField"
+            autocomplete="off" oninput="handleInput(event)">
+            <ul id="suggestionList1"
+          class="absolute z-10 w-96 bg-white border border-gray-200 rounded-xl mt-1 shadow-md hidden max-h-60 overflow-y-auto">
+        </ul>
+        </div>
+
+        <div>
+          <label for="contact1" class="label">Contact 1</label>
+          <input type="text" id="contact1" name="contact1"
+            class="inputField"
+            autocomplete="off" oninput="handleInput(event)">
+        </div>
+
+        <div>
+          <label for="address" class="label">Address</label>
+          <input type="text" id="address" name="address"
+            class="inputField"
+            autocomplete="off" oninput="handleInput(event)">
+        </div>
+
+        <div>
+          <label for="purchaseInvoiceNumber"  class="label">Invoice Number</label>
+          <input type="text" id="purchaseInvoiceNumber" data-nav="true"   name="purchaseInvoiceNumber" class="inputField"
+            autocomplete="off" oninput="handleInput(event)">
+        </div>
+
+        <div>
+          <label for="dateOfPurchase" class="label">Date of Purchase</label>
+          <input type="date" id="dateOfPurchase" name="dateOfPurchase"
+            class="inputField"
+            oninput="handleInput(event)">
+        </div>
+
+      </div>
+
+      <!-- Items Table -->
+      <div class="mb-4">
+        <h3 class="text-xl font-semibold">Items</h3>
+
+        <!-- Make table scrollable on small screens -->
+        <div class="overflow-x-auto mt-4 border border-gray-300 rounded-lg">
+          <table class="text-sm min-w-full table-auto">
+            <thead>
+              <tr>
+                <th class="px-4 py-2 border">Barcode</th>
+                <th class="px-4 py-2 border">Product Name</th>
+                <th class="px-4 py-2 border">Piece In Ctn</th>
+                <th class="px-4 py-2 border">Quantity In Ctn</th>
+                <th class="px-4 py-2 border">Piece</th>
+                <th class="px-4 py-2 border">Total Quantity in Piece</th>
+                <th class="px-4 py-2 border">Purchase Amount</th>
+                <th class="px-4 py-2 border">Sale Price 1</th>
+                <th class="px-4 py-2 border">Sale Price 2</th>
+                <th class="px-4 py-2 border">Sale Price 3</th>
+                <th class="px-4 py-2 border">Sale Price 4</th>
+                <th class="px-4 py-2 border">Sale Price 5</th>
+                <th class="px-4 py-2 border">Total Amount</th>
+                <th class="px-4 py-2 border">Expiry Date</th>
+                <th class="px-4 py-2 border"></th>
+              </tr>
+            </thead>
+
+            <tbody id="itemsList">
+              <tr>
+                <td >
+                  <input type="text" data-nav="true" name="items[0][barcode]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event);" autocomplete="off" >
+                </td>
+                <td>
+                  <input type="text" data-nav="true" name="items[0][productName]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event); filterSuggestions(event)" autocomplete="off" required>
+                  <ul class="suggestions-list  z-10 absolute bg-white border border-gray-200 rounded-lg shadow-md mt-1 hidden"></ul>
+                </td>
+
+                 <td>
+                  <input type="number" data-nav="true" name="items[0][conversionRate]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+                
+                <td>
+                  <input type="number" data-nav="true" name="items[0][quantity]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    autocomplete="off" value="1" min="1" oninput="handleInput(event)" required>
+                </td>
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][piece]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    autocomplete="off" value="0" min="0" oninput="handleInput(event)" required>
+                </td>
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][totalQuantityInPiece]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md bg-gray-100"
+                    autocomplete="off" value="0" readonly>
+                </td>
+
+               
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][itemAmount]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][salePrice1SubUnit]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+
+                <td>
+                  <input type="number"  data-nav="true" name="items[0][salePrice2SubUnit]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][salePrice3SubUnit]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][salePrice4SubUnit]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][salePrice5SubUnit]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+
+                <td>
+                  <input type="number" data-nav="true" name="items[0][totalAmount]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                    readonly oninput="handleInput(event)" autocomplete="off" min="0" required>
+                </td>
+
+                <td>
+                  <input type="date" data-nav="true" name="items[0][expiryDate]"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md"
+                     oninput="handleInput(event)" autocomplete="off"  >
+                </td>
+
+                <td>
+                  <button type="button"
+                    class="bg-red-500 text-white px-4 py-2 rounded-md"
+                    onclick="removeItem(this)">Remove</button>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+        <button type="button" class="mt-4 bg-green-500 text-white px-4 py-2 rounded-md" onclick="addItem()">Add
+          Item</button>
+      </div>
+
+      <!-- Totals -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+          <div>
+          <label for="bankName" class="block text-lg font-medium text-gray-700">Payment Method:</label>
+          <select id="bankName" name="bankName"
+            class="w-full px-4 py-2 border border-gray-300 rounded-md">
+          </select>
+        </div>
+        
+        <div>
+          <label for="totalPurchaseAmount" class="block text-lg font-medium text-gray-700">Total Purchase Amount</label>
+          <input type="number" id="totalPurchaseAmount" name="totalPurchaseAmount"
+            class="w-full px-4 py-2 border border-gray-300 rounded-md" readonly>
+        </div>
+
+        <div>
+          <label for="totalPaidAmount" class="block text-lg font-medium text-gray-700">Total Paid Amount</label>
+          <input type="number" id="totalPaidAmount" data-nav="true" name="totalPaidAmount"
+            class="w-full px-4 py-2 border border-gray-300 rounded-md" required oninput="handleInput(event)" min="0"
+            autocomplete="off" value="0">
+        </div>
+
+      </div>
+
+      <!-- Submit -->
+      <div class="flex justify-center mt-6">
+        <button type="submit" class="bg-blue-500 text-white px-6 py-2 rounded-md">Submit Purchase</button>
+      </div>
+    </form>
+  </main>
+  <script src="./script/purchase.js"></script>
+  <script src="./script/searchList/getVendorList.js"></script>
+  <script src="./script/searchList/bankNameList.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/validation.js"></script>
+</body>
+</html>

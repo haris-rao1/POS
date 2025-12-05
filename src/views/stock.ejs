@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Inventory | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+  <%- include('partials/navbar.ejs') %>
+  <main class="mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <h1 class="text-3xl font-bold mb-6 text-center">Stock Inventory</h1>
+
+    <!-- Search Options -->
+    <div id="searchOptions" class="mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Item Name -->
+       <div class="relative">
+          <label class="label">Item Name</label>
+          <input type="text" id="productName" name="productName"
+            placeholder="Enter item name" required autocomplete="off"
+            class="inputField"  />
+
+          <ul id="suggestionsList"
+            class="suggestions-list absolute left-0 right-0 z-50 w-full sm:w-72 bg-white border border-gray-200 rounded-lg shadow-md mt-1 "></ul>
+        </div>
+<!-- Category -->
+        <div class="relative">
+          <label for="category" class="label">Category</label>
+          <div>
+            <input type="text" id="category" name="category"
+              class="inputField"
+              placeholder="Search category..." autocomplete="off" oninput="handleInput(event)">
+            <ul id="categorySuggestionList"
+               class="suggestions-list absolute left-0 right-0 z-50 w-full sm:w-72 bg-white border border-gray-200 rounded-lg shadow-md mt-1 "></ul>
+          </div>
+        </div>
+
+        <!-- Manufacturer -->
+        <div class="relative">
+          <label for="manufacturer" class="label">Manufacturer</label>
+          <div>
+            <input type="text" id="manufacturer" name="manufacturer"
+              class="inputField"
+              placeholder="Search manufacturer..." autocomplete="off" oninput="handleInput(event)">
+            <ul id="manufacturerSuggestionList"
+               class="suggestions-list absolute left-0 right-0 z-50 w-full sm:w-72 bg-white border border-gray-200 rounded-lg shadow-md mt-1 "></ul>
+          </div>
+        </div>
+    </div>
+
+    <div class="mb-2 text-center">
+      <button id="filter" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-2xl shadow">Filter</button>
+    </div>
+    <!-- print -->
+    <div class="grid grid-cols-3 gap-2 mb-2 items-center">
+      <div></div>
+      <div class="text-2xl text-red-600 text-center">View and manage available stock</div>
+      <div class="text-right">
+        <button id="print" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-2xl shadow ">
+          Print
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto bg-white shadow-lg rounded-lg">
+      <table id="stock-table" class="min-w-full table-auto">
+        <thead class="text-white">
+          <tr class=" bg-green-600 print:bg-none">
+            <th class="py-2 px-4 print:text-black sticky top-0">Sr</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Item Name</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Units</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Pieces</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Total Pieces</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Cost Price</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Total Cost</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Primary Unit</th>
+            <th class="py-2 px-4 print:text-black sticky top-0">Secondary Unit</th>
+            <th class="py-2 px-4 print:text-black sticky top-0 print:hidden">Adjust Stock</th>
+            <th class="py-2 px-4 print:text-black sticky top-0 print:hidden">Expiry Stock</th>
+            <th class="py-2 px-4 print:text-black sticky top-0 print:hidden">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="stock-table-body" class="bg-white divide-y divide-gray-100">
+          <tr class="text-center text-gray-500">
+            <td colspan="13" class="py-6">No stock items loaded yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+
+  <script src="./script/stock.js" defer></script>
+  <script src="./script/validation.js" defer></script>
+  <script src="./script/logout.js" defer></script>
+  <script src="./script/searchList/loadProductName.js" defer></script>
+  <script src="./script/searchList/getManufacturerList.js" defer></script>
+  <script src="./script/searchList/getCategoryList.js" defer></script>
+
+</body>
+
+</html>

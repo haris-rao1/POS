@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Item | SoftLogic Lab</title>
+
+  <link rel="stylesheet" href="/output.css" />
+  <link rel="stylesheet" href="/extraStylingClasses.css" />
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+  <%- include('partials/navbar.ejs') %>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+ <a href="/showItems"><button class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-6 py-2 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer">
+ Show Items
+</button>
+</a>
+
+    <h1 class="text-3xl font-bold mb-8 text-center text-purple-700">Add New Item</h1>
+
+    <section class="bg-white rounded-lg shadow-lg p-8">
+      <form id="addItemForm" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!--barcode-->
+        <div class="relative">
+          <label for="barcode" class="block text-sm font-medium text-gray-700 mb-1">Barcode</label>
+          <input id="barcode" type="text" data-nav="true" name="barcode" 
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+                 autocomplete="off" placeholder="e.g., 1234567890123">
+        </div>
+
+        <!-- Product Name -->
+        <div class="relative">
+          <label for="productName" class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
+          <input id="productName" type="text" data-nav="true"  name="productName" required
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+                 autocomplete="off" placeholder="e.g., Bread Large">
+        </div>
+
+        <!-- Urdu Name -->
+        <div class="relative">
+          <label for="urduName" class="block text-sm font-medium text-gray-700 mb-1">Urdu Name</label>
+          <input id="urduName" type="text" data-nav="true"  name="urduName"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+                 autocomplete="off" placeholder="اردو نام درج کریں">
+        </div>
+
+        <!-- Category -->
+        <div>
+          <label for="category" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+          <div >
+            <input type="text" id="category" data-nav="true"  name="category"
+              class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+              placeholder="Search category..." autocomplete="off" oninput="handleInput(event)">
+            <ul id="categorySuggestionList"
+              class="absolute z-10 w-80 bg-white border border-gray-200 rounded-xl mt-1 shadow-md hidden max-h-60 overflow-y-auto"></ul>
+          </div>
+        </div>
+
+        <!-- Manufacturer -->
+        <div>
+          <label for="manufacturer" class="block text-sm font-medium text-gray-700 mb-1">Manufacturer</label>
+          <div >
+            <input type="text" id="manufacturer" data-nav="true"  name="manufacturer"
+              class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+              placeholder="Search manufacturer..." autocomplete="off" oninput="handleInput(event)">
+            <ul id="manufacturerSuggestionList"
+              class="absolute z-10 w-80 bg-white border border-gray-200 rounded-xl mt-1 shadow-md hidden max-h-60 overflow-y-auto"></ul>
+          </div>
+        </div>
+ <!--  -->
+        <!-- Primary Unit -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Primary Unit</label>
+          <select name="primaryUnit" data-nav="true" 
+                  class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+            <option value="">None</option>
+            <option value="carton">Carton</option>
+            <option value="jar">Jar</option>
+            <option value="pack">Pack</option>
+            <option value="litre">Litre</option>
+            <option value="box">Box</option>
+            <option value="bundle">Bundle</option>
+            <option value="kilogram">Kilogram</option>
+            <option value="bag">Bag</option>
+            <option value="bottle">Bottle</option>
+            <option value="piece">Piece</option>
+            <option value="gram">Gram</option>
+            <option value="packet">Packet</option>
+          </select>
+        </div>
+
+        <!-- Secondary Unit -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Secondary Unit</label>
+          <select name="secondaryUnit" data-nav="true" 
+                  class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <option value="">None</option>
+            <option value="carton">Carton</option>
+            <option value="jar">Jar</option>
+            <option value="pack">Pack</option>
+            <option value="litre">Litre</option>
+            <option value="box">Box</option>
+            <option value="bundle">Bundle</option>
+            <option value="kilogram">Kilogram</option>
+            <option value="bag">Bag</option>
+            <option value="bottle">Bottle</option>
+            <option value="piece">Piece</option>
+            <option value="gram">Gram</option>
+            <option value="packet">Packet</option>
+          </select>
+        </div>
+
+        <!-- Conversion Rate -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Piece In Ctn</label>
+          <input type="number" name="conversionRate" data-nav="true"  id="conversionRate" value="1" min="1" required
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+
+        <!-- Primary Quantity (Units) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Units (Cartons)</label>
+          <input type="number" id="primaryQuantity" data-nav="true"  value="0" min="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+
+        <!-- Secondary Quantity (Pieces) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Pieces</label>
+          <input type="number" id="secondaryQuantity" data-nav="true"  value="0" min="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+
+        <!-- Total Quantity (Auto-calculated) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Total Quantity (Pieces)</label>
+          <input type="number" name="totalSubQuantity" data-nav="true"  id="totalSubQuantity" value="0" min="0" readonly
+                 class="w-full px-3 py-2 border rounded-md bg-gray-100 focus:outline-none">
+        </div>
+
+        <!-- Purchase Amount -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Purchase Price</label>
+          <input type="number" name="costPriceSubUnit" data-nav="true"  min="0" required placeholder="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+
+        <!-- Total Amount -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Total Price</label>
+          <input type="number" name="totalAmount" data-nav="true"  min="0" readonly
+                 class="w-full px-3 py-2 border rounded-md bg-gray-100 focus:outline-none">
+        </div>
+
+        <!-- Profit -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Sale Price 1</label>
+          <input type="number" name="salePrice1SubUnit" data-nav="true"  min="0" placeholder="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Sale Price 2</label>
+          <input type="number" name="salePrice2SubUnit"  data-nav="true" min="0" placeholder="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Sale Price 3</label>
+          <input type="number" name="salePrice3SubUnit" data-nav="true" min="0" placeholder="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Sale Price 4</label>
+          <input type="number" name="salePrice4SubUnit" data-nav="true" min="0" placeholder="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Sale Price 5</label>
+          <input type="number" name="salePrice5SubUnit" data-nav="true" min="0" placeholder="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+        <!-- Reorder Level -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Reorder Level</label>
+          <input type="number" name="reorderLevel" data-nav="true"  min="0" placeholder="0"
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+ <!-- Expiry Date -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+          <input type="date" name="expiryDate" data-nav="true" 
+                 class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+
+        <!-- Buttons -->
+        <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-center gap-4 pt-4">
+          <button type="submit"
+                  class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md font-semibold transition">
+            Submit Item
+          </button>
+          <button type="reset"
+                  class="px-6 py-2 rounded-md border hover:bg-gray-100 transition">
+            Clear
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="./script/additem.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/validation.js"></script>
+  <script src="./script/searchList/getCategoryList.js"></script>
+  <script src="./script/searchList/getManufacturerList.js"></script>
+</body>
+</html>

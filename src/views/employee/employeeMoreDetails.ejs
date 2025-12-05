@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Bakery</title>
+  <link rel="stylesheet" href="/output.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class=" min-h-screen flex flex-col">
+  <!-- Navbar include -->
+ <%- include('../partials/employeeNavbar.ejs') %>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 bg-gradient-to-br from-blue-100 to-indigo-200 overflow-auto">
+    <div id="employeeDetails" class="space-y-6">
+      <h2 class="text-2xl font-semibold text-gray-800 border-b pb-2">Employee Details</h2>
+  
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Payment History -->
+        <div id="paymentHistory" class="overflow-auto bg-white p-4 rounded-xl shadow">
+          <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-2">Payment History</h3>
+          <!-- Payment data will be injected here -->
+        </div>
+  
+        <!-- Advance History -->
+        <div id="advanceHistory" class="overflow-auto bg-white p-4 rounded-xl shadow">
+          <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-2">Advance History</h3>
+          <!-- Advance data will be injected here -->
+        </div>
+  
+        <!-- Increment History -->
+        <div id="incrementHistory" class="overflow-auto bg-white p-4 rounded-xl shadow">
+          <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-2">Increment History</h3>
+          <!-- Increment data will be injected here -->
+        </div>
+      </div>
+    </div>
+  </main>
+  
+
+  <!-- Scripts -->
+ 
+  <script src="../script/employee/employeeMoreDetails.js"></script>
+  <script src="../script/logout.js"></script>
+</body>
+  
+</html>

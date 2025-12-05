@@ -1,0 +1,105 @@
+<aside id="sidebar" class="fixed hidden z-50 overflow-y-auto top-0 left-0 w-64 h-full p-6 transition-colors duration-300 ease-in-out shadow-lg bg-gray-800 lg:static lg:top-0 lg:left-0 lg:w-full lg:h-16 lg:overflow-visible lg:shadow-md lg:flex lg:items-center lg:px-6 lg:py-0 lg:justify-between">
+  <div class="flex justify-between items-center mb-6 lg:mb-0 lg:w-auto">
+    <h2 class="text-2xl font-bold text-white"><a href="/main">SoftLogic Lab</a></h2>
+    <button id="closeSidebar" class="text-white m-2 text-2xl lg:hidden">×</button>
+  </div>
+  <nav class="space-y-2 lg:flex lg:flex-wrap lg:space-y-0 lg:space-x-4 lg:items-center">
+   
+    <a href="/main" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-red-700">Admin Page</a>
+    <a href="/addItem" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-red-700">Add Item</a>
+    <a href="/purchase" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-blue-700">Purchase</a>
+    <a href="/sales" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-red-700">Sale</a>
+    <a href="/stock" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-red-700">Stock</a>
+
+    <a href="/payment" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-teal-700">Payments</a>
+    
+    <a href="/notifications" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-red-700">Notifications</a>
+    
+    <a href="/returnSale" class="sidebar-link block px-3 py-2 rounded text-white" data-color="bg-red-700">Return Sale</a>
+    
+    <!-- REPORTS DROPDOWN -->
+<div class="relative group">
+  <button id="reportsBtn"
+    class="sidebar-link w-full flex justify-between items-center px-3 py-2 rounded text-white lg:w-auto">
+    Reports
+    <span id="reportsArrow" class="transition-transform duration-200">▼</span>
+  </button>
+
+  <!-- Dropdown menu -->
+  <div id="reportsMenu"
+    class="hidden ml-4 lg:absolute lg:left-0 lg:top-full lg:ml-0 bg-gray-700 text-white rounded-lg shadow-lg w-48">
+    <a href="/purchaseReport" class="block px-3 py-2 hover:bg-gray-600">Purchase Report Today</a>
+    <a href="/saleReport" class="block px-3 py-2 hover:bg-gray-600">Sales Report Today</a>
+    <a href="/reports" class="block px-3 py-2 hover:bg-gray-600">All in One</a>
+
+    <a href="/addAndViewCustomers" class="block px-3 py-2 hover:bg-gray-600">Customers</a>
+    <a href="/addAndViewVendors" class="block px-3 py-2 hover:bg-gray-600">Vendors</a>
+  </div>
+</div>
+
+    <a id="logoutBtn" class="sidebar-link block px-3 py-2 rounded text-white bg-gray-700 lg:ml-4">Logout</a>
+  </nav>
+</aside>
+<button
+  id="openSidebar"
+  class="fixed top-4 left-4 z-40 bg-gray-800 text-white p-2 rounded-md shadow-lg lg:hidden"
+>
+  ☰
+</button>
+<script>
+  (function () {
+    /* -------- Reports Dropdown -------- */
+    const reportsBtn = document.getElementById("reportsBtn");
+    const reportsMenu = document.getElementById("reportsMenu");
+    const reportsArrow = document.getElementById("reportsArrow");
+
+    const toggleReports = () => {
+      const isHidden = reportsMenu.classList.contains("hidden");
+      if (isHidden) {
+        reportsMenu.classList.remove("hidden");
+        reportsArrow.classList.add("rotate-180");
+      } else {
+        reportsMenu.classList.add("hidden");
+        reportsArrow.classList.remove("rotate-180");
+      }
+    };
+
+    if (reportsBtn) {
+      reportsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleReports();
+      });
+    }
+
+    document.addEventListener("click", () => {
+      reportsMenu.classList.add("hidden");
+      reportsArrow.classList.remove("rotate-180");
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) {
+        reportsMenu.classList.add("hidden");
+        reportsArrow.classList.remove("rotate-180");
+      }
+    });
+
+    /* -------- Existing Sidebar Logic -------- */
+    const btn = document.getElementById('expensesBtn');
+    const menu = document.getElementById('expensesMenu');
+    const arrow = document.getElementById('arrow');
+    const closeBtn = document.getElementById('closeSidebar');
+    const openBtn = document.getElementById('openSidebar');
+
+    if (!closeBtn || !openBtn) return;
+
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('sidebar').classList.add('hidden');
+    });
+
+    openBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('sidebar').classList.remove('hidden');
+    });
+  })();
+</script>

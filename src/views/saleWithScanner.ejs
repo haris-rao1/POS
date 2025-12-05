@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Entry | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+</head>
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+  <%- include('partials/navbar.ejs') %>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+      <h1 class="text-3xl font-bold mb-4 text-center text-red-700">Sales Entry</h1>
+
+<input id="primaryUnitSale" type="checkbox" value="" name="bordered-checkbox" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+    <label for="primaryUnitSale" class="w-full py-4 ms-2 text-sm font-medium text-gray-900">Primary Unit Sale</label>
+
+      <!-- Submitting Modal -->
+<div id="submittingModal" 
+     class="fixed inset-0  hidden  items-center justify-center z-50">
+  <div class="bg-gray-800 text-white rounded-2xl shadow-2xl p-8 flex flex-col items-center space-y-6 w-80">
+    
+    <!-- Spinner -->
+    <div class="animate-spin rounded-full h-16 w-16 border-4 border-white border-t-transparent"></div>
+    
+    <!-- Text -->
+    <p class="text-xl font-bold text-whitetracking-wide">Submitting...</p>
+    
+    <!-- Optional subtext -->
+    <p class="text-sm text-white">Please wait while we process your request</p>
+  </div>
+</div>
+
+
+      <!-- Updated Layout: 40% Sale Form / 60% Product Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-2 bg-white p-4 rounded-lg shadow-md">
+           <h1 class="text-2xl font-bold mb-6">Scan a Product</h1>
+
+    <div>
+      <label for="barcodeInput" class="block text-sm font-medium text-gray-700 mb-2">
+        Scan or enter barcode
+      </label>
+      <input type="text" id="barcodeInput"
+        class="w-1/2 border-2 border-gray-200 rounded-xl py-3 px-4 
+               focus:ring-4 focus:ring-blue-100 focus:border-blue-500 
+               focus:outline-none transition-all shadow-sm"
+        placeholder="Scan barcode here..." autofocus />
+    </div>
+        </div>
+
+        <!-- Right Section: Product List (60%) -->
+        <div class="lg:col-span-3 bg-gray-50 p-4 rounded-lg shadow-md">
+          <h2 class="text-xl font-bold mb-4 text-red-700">Products Details</h2>
+          <div class="flex justify-between bg-gray-300 font-bold text-gray-800 p-2 rounded">
+            <span class="w-1/5 text-center">Name</span>
+            <span class="w-1/5 text-center">Qty</span>
+            <span class="w-1/5 text-center">Rate</span>
+            <span class="w-1/5 text-center">Per Unit Dis</span>
+            <span class="w-1/5 text-center">Amount</span>
+            <span class="w-1/5 text-center">Delete</span>
+          </div>
+          <ul id="productList" class="space-y-2 mt-2"></ul>
+        </div>
+      </div>
+<!-- show and hide customer and payment details -->
+      <label class="flex items-center space-x-2 mb-2">
+        <input type="checkbox" id="showDetailsCheckbox" class="form-checkbox h-5 w-5 text-blue-600">
+        <span class="text-gray-700">Add Customer & Payment Details</span>
+      </label>
+
+      <div id="customerPaymentSection" class="hidden">
+  <!-- Customer Details -->
+  <div class="bg-white p-4 rounded-lg shadow-md mt-6">
+    <h2 class="text-xl font-bold mb-4 text-red-700">Customer Details</h2>
+    <div id="customerStatus" class="text-sm text-gray-600 mt-2"></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label for="customerName" class="block text-sm font-medium text-gray-700">Customer Name</label>
+        <input type="text" id="customerName" placeholder="Enter customer name"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm" oninput="handleInput(event)"
+            />
+      </div>
+      <div>
+        <label for="contact1" class="block text-sm font-medium text-gray-700">Contact Number</label>
+        <input type="text" id="contact1" placeholder="Enter contact number"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm" oninput="handleInput(event);searchCustomer(event);"
+            autocomplete="off" />
+      </div>
+      <div>
+        <label for="dateOfSale" class="block text-sm font-medium text-gray-700">Date of Sale</label>
+        <input type="date" id="dateOfSale"
+          class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm" oninput="handleInput(event)"
+          required />
+      </div>
+    </div>
+  </div>
+ <!-- Payment Details -->
+ <div class="bg-white p-4 rounded-lg shadow-md mt-6">
+  <h2 class="text-xl font-bold mb-4 text-red-700">Payment Details</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div>
+      <label for="totalSoldAmount" class="block text-sm font-medium text-gray-700">Total Amount</label>
+      <input type="number" id="totalSoldAmount" class="w-full border-2 border-gray-200 rounded-xl py-3 px-4"
+        readonly />
+    </div>
+    <div>
+      <label for="paidAmount" class="block text-sm font-medium text-gray-700">Paid Amount</label>
+      <input type="number" id="paidAmount" placeholder="Enter Paid Amount"
+        class="w-full border-2 border-gray-200 rounded-xl py-3 px-4" required  autocomplete="off" />
+    </div>
+    <div>
+      <label for="remainingAmount" class="block text-sm font-medium text-gray-700">Remaining Amount</label>
+      <input type="number" id="remainingAmount" class="w-full border-2 border-gray-200 rounded-xl py-3 px-4"
+        readonly    />
+    </div>
+  </div>
+</div>
+</div>
+      <!-- Buttons -->
+      <div class="flex space-x-4 mt-6">
+        <button id="printBtn" class="w-1/2 bg-blue-600 text-white py-3 rounded-lg shadow hover:bg-blue-700 transition">
+          Print
+        </button>
+        <button id="submitSaleBtn"
+          class="w-1/2 bg-red-600 text-white py-3 rounded-lg shadow hover:bg-red-700 transition">
+          Add Sale
+        </button>
+      </div>
+    </main>
+
+
+
+  <script src="./script/validation.js"></script>
+  <script src="./script/saleWithScanner.js"></script>
+  <script src="./script/logout.js"></script>
+</body>
+
+</html>

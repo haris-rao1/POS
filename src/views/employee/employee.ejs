@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Bakery</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    .tech-gradient {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+    }
+    .table-container {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body class="  text-gray-800">
+    <!-- Include Navigation Bar -->
+    <%- include('../partials/employeeNavbar.ejs') %>
+  <!-- Main Content -->
+  <main class="flex-1 p-3 bg-gradient-to-br from-blue-100 to-indigo-200  min-h-screen overflow-auto">
+    
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-4">
+      <!-- Left button group -->
+      <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+        <button id="show-all" class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg shadow transition-colors">
+          Show All
+        </button>
+        <button id="show-active" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg shadow transition-colors">
+          Active Only
+        </button>
+        <button id="show-inactive" class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg shadow transition-colors">
+          Inactive Only
+        </button>
+      </div>
+    
+      <!-- Right button group -->
+      <div class="flex flex-wrap gap-2 justify-center sm:justify-end">
+        <button id="add-employee" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+          ADD Employee
+        </button>
+        <button id="printButton" class="bg-green-600 hover:bg-green-500 text-white font-semibold py-2 px-6 rounded-xl transition duration-200 shadow-md">
+          Print
+        </button>
+      </div>
+    </div>
+    
+    <!-- Employee List -->
+    <section class="mt-4">
+      <div id="tableHtml" class="table-container bg-white p-4 shadow-md rounded-lg ">
+        <h2 class="text-2xl font-semibold text-gray-700 text-center p-2">Employees List</h2>
+        <table class="min-w-full border-collapse border border-black">
+          <thead>
+            <tr class="bg-gray-200">
+              <th class="border border-black px-1 py-1">Sr #</th>
+              <th class="border print:hidden border-black px-1 py-1">Actions</th>
+              <th class="border border-black px-1 py-1">Campus Name</th>
+              <th class="border border-black px-1 py-1">Emp.Id</th>
+              <th class="border border-black px-1 py-1">Name</th>
+              <th class="border border-black px-1 py-1">Father Name</th>
+              <th class="border border-black px-1 py-1">Qualification</th>
+              <th class="border border-black px-1 py-1">Gender</th>
+              <th class="border border-black px-1 py-1">CNIC</th>
+              <th class="border border-black px-1 py-1">Designation</th>
+              <th class="border border-black px-1 py-1">Contact</th>
+              <th class="border border-black px-1 py-1">Address</th>
+              <th class="border border-black px-1 py-1">Date of Joining</th>
+              <th class="border border-black px-1 py-1">Date of Relieving</th>
+              <th class="border border-black px-1 py-1">Salary Amount</th>
+              <th class="border border-black px-1 py-1">Advance Amount</th>
+            </tr>
+          </thead>
+          <tbody id="employee-list">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../script/employee/employee.js"></script>
+  <script src="../script/logout.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Production Ticket | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex">
+
+  <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('../partials/rawMaterialNavbar.ejs') %>
+      <!-- Add this open button somewhere in your mobile header -->
+      <button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 sm:p-6 bg-white min-h-screen overflow-auto">
+
+    <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-red-700">Generate Production Ticket</h2>
+
+    <!-- Target Product Section -->
+    <div class="bg-gray-50 p-4 rounded-lg shadow mb-6">
+      <h3 class="text-lg font-semibold mb-4 text-gray-700">Target Product (Output)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="relative">
+          <label class="label" for="targetProductName">Product Name</label>
+          <input type="text" id="targetProductName" placeholder="Search product..." autocomplete="off"
+            class="inputField w-full" />
+          <ul id="targetSuggestionList"
+            class="absolute z-20 w-full bg-white border border-gray-200 rounded-lg shadow-md mt-1 max-h-40 overflow-y-auto hidden">
+          </ul>
+        </div>
+
+
+        <div>
+          <label class="label" id="">Quantity</label>
+          <input type="number" id="targetQuantity"  class="inputField w-full" />
+        </div>
+
+        <div>
+          <label class="label" id="targetSecondaryUnitLabel">Sub Quantity</label>
+          <input type="number" id="targetSubQuantity" class="inputField w-full" />
+        </div>
+
+        <div>
+          <label class="label">Total Sub Units</label>
+          <input type="number" id="targetTotalSubQuantity" readonly class="inputField w-full bg-gray-100" />
+        </div>
+        <div><label class="label">Target Primary Unit</label> <input readonly id="targetPrimaryUnit" class="inputField " /></div>
+        <div><label class="label">Target Secondary Unit</label><input readonly id="targetSecondaryUnit" class="inputField " />
+        </div>
+        <div><label class="label">Target Conversion Rate</label> <input readonly class="inputField  w-full"
+            id="targetConversionRate" value="1" /></div>
+      </div>
+
+      <!-- Raw Materials Section -->
+      <div class="bg-gray-50 p-4 rounded-lg shadow mb-6">
+        <h3 class="text-lg font-semibold mb-4 text-gray-700">Raw Materials (Input)</h3>
+
+        <!-- Add Raw Material Form -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4 items-end">
+          <div class="relative">
+            <label class="label">Raw Material Name</label>
+            <input type="text" id="rawMaterialName" placeholder="Search raw material..." autocomplete="off"
+              class="inputField w-full" />
+            <ul id="rawMaterialSuggestionList"
+              class="absolute z-20 w-full bg-white border border-gray-200 rounded-lg shadow-md mt-1 max-h-40 overflow-y-auto hidden">
+            </ul>
+            <p id="rawStockAvailable" class="text-sm text-gray-600 pt-1 min-h-[1.25rem]">&nbsp;</p>
+          </div>
+          <div>
+            <label class="label" id="rawPrimaryUnitLabel">Quantity</label>
+            <input type="number" id="rawQuantity"   class="inputField w-full" />
+          </div>
+          <div>
+            <label class="label" id="rawSecondaryUnitLabel">Sub Qty</label>
+            <input type="number" id="rawSubQuantity"  class="inputField w-full" />
+          </div>
+          <div>
+            <label class="label">Cost</label>
+            <input type="number" id="rawCost" readonly class="inputField w-full bg-gray-100" />
+          </div>
+          <div>
+            <button type="button" id="addRawMaterialBtn"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg">
+              + Add Material
+            </button>
+          </div>
+        </div>
+        <input type="hidden" id="rawPrimaryUnit" />
+        <input type="hidden" id="rawSecondaryUnit" />
+        <input type="hidden" id="rawConversionRate" value="1" />
+        <input type="hidden" id="rawCostPriceSubUnit" value="0" />
+
+        <!-- Raw Materials List -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-200">
+              <tr>
+                <th class="p-2 text-left">Material Name</th>
+                <th class="p-2 text-center">Quantity</th>
+                <th class="p-2 text-center">Total Sub Qty</th>
+                <th class="p-2 text-center">Cost</th>
+                <th class="p-2 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="rawMaterialsList" class="divide-y divide-gray-200">
+              <!-- Dynamic rows will be added here -->
+            </tbody>
+            <tfoot class="bg-gray-100 font-semibold">
+              <tr>
+                <td colspan="3" class="p-2 text-right">Total Raw Material Cost:</td>
+                <td class="p-2 text-center" id="totalRawCost">0</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Notes and Submit -->
+      <div class="bg-gray-50 p-4 rounded-lg shadow mb-6">
+        <div class="mb-4">
+          <label class="label" for="ticketNotes">Notes (Optional)</label>
+          <textarea id="ticketNotes" rows="2" placeholder="Any special instructions..."
+            class="inputField w-full"></textarea>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button type="button" id="createTicketBtn"
+            class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg text-lg font-semibold">
+            Create Production Ticket
+          </button>
+          <a href="/rawMaterial/confirmProduction"
+            class="flex-1 bg-orange-600 hover:bg-orange-700 text-white py-3 px-6 rounded-lg text-lg font-semibold text-center">
+            View Pending Tickets
+          </a>
+        </div>
+      </div>
+
+  </main>
+
+  <script src="../script/rawMaterial/productionTicket.js"></script>
+  <script src="../script/logout.js"></script>
+  <script src="../script/validation.js"></script>
+
+</body>
+
+</html>

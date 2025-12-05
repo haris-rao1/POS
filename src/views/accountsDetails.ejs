@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accounts | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css" />
+  <link rel="stylesheet" href="/extraStylingClasses.css" />
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+<%- include('partials/navbar.ejs') %>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 sm:p-6 bg-white min-h-screen overflow-auto">
+    <div class="flex justify-center md:justify-end">
+  <button id="transferMoneyButton"
+    class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 active:bg-green-700  cursor-pointer
+           text-white font-semibold px-5 py-2 rounded-2xl shadow-md 
+           transition-all duration-200 ease-in-out m-2"
+  >
+    💸 Transfer Money
+  </button>
+</div>
+
+    <div class="w-full max-w-5xl mx-auto bg-white p-4 sm:p-6 rounded-lg shadow-lg border border-gray-200">
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-center text-blue-600 mb-6">Manage Accounts</h2>
+
+      <!-- Account Form -->
+      <form id="accountForm" class="bg-gray-50 p-4 sm:p-6 rounded-lg shadow-md">
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold">Account Name:</label>
+          <input type="text" id="bankName" name="name" required
+            class="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+            autocomplete="off" oninput="filterBankNameSuggestions(event)" />
+          <ul id="bankNameSuggestionsList"
+              class="absolute z-20 w-full sm:w-1/2 bg-white border border-gray-200 rounded-lg shadow-md mt-1 hidden">
+          </ul>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold">Details:</label>
+          <input type="text" id="details" name="details"
+            class="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500" autocomplete="off" />
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold">Amount:</label>
+          <input type="number" id="amount" name="amount" required
+            class="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <button type="submit"
+          class="w-full bg-blue-600 text-white p-3 rounded-md font-semibold hover:bg-blue-700 transition">
+          Add / Update Account
+        </button>
+      </form>
+
+      <!-- Account List -->
+      <h3 class="text-lg sm:text-xl font-bold text-gray-700 mt-8">Accounts Summary</h3>
+      <div class="overflow-x-auto mt-4">
+        <table class="w-full min-w-[600px] border border-gray-300 rounded-lg shadow-md text-sm sm:text-base">
+          <thead class="bg-blue-500 text-white">
+            <tr>
+              <th class="p-3 text-left">Name</th>
+              <th class="p-3 text-left">Details</th>
+              <th class="p-3 text-left">Total Amount</th>
+              <th class="p-3 text-left">Last Updated</th>
+              <th class="p-3 text-left">Statement</th>
+              <th class="p-3 text-left">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="accountTable" class="bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="./script/accountsDetails.js"></script>
+  <script src="./script/logout.js"></script>
+  <script src="./script/validation.js" defer></script>
+  <script src="./script/loadBankNames.js"></script>
+</body>
+</html>

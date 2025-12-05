@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Bakery</title>
+  <link rel="stylesheet" href="/output.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body class=" min-h-screen flex flex-col">
+
+
+
+  <!-- Navbar include -->
+  <%- include('../partials/employeeNavbar.ejs') %>
+
+  <!-- Main Content -->
+    <main class="flex-1 p-6 bg-gradient-to-br from-blue-100 to-indigo-200  overflow-auto">
+    <!-- Responsive Form -->
+    <form id="advanceAmountForm" class="w-full mx-auto p-4 md:p-6 bg-white rounded-xl shadow space-y-6">
+      <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Advance Payments</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="empId" class="block text-sm font-medium text-gray-700">Employee ID</label>
+          <input type="number" id="empId" placeholder="Enter ID"
+            class="mt-1 w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 px-3 py-2" />
+        </div>  
+
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">Employee Name</label>
+          <input type="text" id="name" placeholder="Name" readonly
+            class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+        </div>
+        
+        <div>
+            <label for="salaryAmount" class="block text-sm font-medium text-gray-700">Salary Amount</label>
+            <input type="number" id="salaryAmount" placeholder="Salary Amount" readonly
+              class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+          </div>
+          <div>
+            <label for="pendingAdvanceAmount" class="block text-sm font-medium text-gray-700">Pending Advance Amount</label>
+            <input type="number" id="pendingAdvanceAmount" placeholder="Pending Advance Amount" readonly
+              class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+          </div>
+          <div>
+            <label for="advanceAmount" class="block text-sm font-medium text-gray-700">Advance Amount</label>
+            <input type="number" id="advanceAmount" placeholder="Advance Amount"
+              class="mt-1 w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 px-3 py-2" />
+          </div>
+          <div>
+            <label for="noOfInstallments" class="block text-sm font-medium text-gray-700">No of Installments</label>
+            <input type="number" id="noOfInstallments" placeholder="No of Installments" min="1" value="1"
+              class="mt-1 w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 px-3 py-2" />
+          </div>
+        </div>
+      <div class="flex justify-end">
+        <button type="submit" 
+          class="bg-blue-600 text-white px-6 py-2 rounded-md shadow hover:bg-blue-700 transition-all">
+          Add Advance
+        </button>
+      </div>
+    </form>
+    <!-- history -->
+    <div class="w-full mx-auto mt-2 p-4 md:p-6 bg-white rounded-xl shadow space-y-6 overflow-auto">
+      <div class="flex flex-col gap-2">
+        <h1 class="text-lg font-medium text-gray-700">Advance History</h1>
+        <table class="min-w-full border-collapse border border-black">
+          <thead>
+            <tr class="bg-gray-200">
+              <th class="border border-black px-1 py-1">Sr #</th>
+              <th class="border border-black px-1 py-1">Advance Amount</th>
+              <th class="border border-black px-1 py-1">No of Installments</th>
+              <th class="border border-black px-1 py-1">Date</th>
+              <th class="border border-black px-1 py-1">Delete</th>
+              
+            </tr>
+          </thead>
+          <tbody id="employee-list">
+        
+          </tbody>
+        </table>
+    </div>
+  </div>
+  </main>
+<script src="../script/sidebarLogic.js"></script>
+  <script src="../script/employee/advanceSalary.js"></script>
+  <script src="../script/logout.js"></script>
+</body>
+  
+</html>

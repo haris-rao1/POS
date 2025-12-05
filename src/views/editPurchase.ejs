@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Inventory | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+  <style>
+    .suggestions-list {
+  z-index: 9999 !important;
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+.relative {
+  position: relative;
+}
+  </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen text-gray-800">
+  <%- include('partials/navbar.ejs') %>
+ <main class="max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+        <a href="/reports"><img src="/back.svg" alt=""></a>
+      <h1 class="text-3xl font-bold mb-6 text-center">Update Purchase info</h1>
+
+      <div class="overflow-hidden bg-white shadow-md rounded-lg p-6 space-y-6 ">
+        <form id="updatePurchase" >
+          <!-- Supplier Info -->
+      <div class="mb-4">
+        <label for="supplierName" class="block text-lg font-medium text-gray-700">Supplier Name</label>
+        <input type="text" id="supplierName" name="supplierName" readonly
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+           autocomplete="off" oninput="handleInput(event)">
+      </div>
+
+      <div class="mb-4">
+        <label for="contact1" class="block text-lg font-medium text-gray-700">Contact 1</label>
+        <input type="text" id="contact1" name="contact1" readonly
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          autocomplete="off" oninput="handleInput(event)">
+      </div>
+
+      <div class="mb-4">
+        <label for="purchaseInvoiceNumber" class="block text-lg font-medium text-gray-700">Purchase Invoice Number</label>
+        <input type="text" id="purchaseInvoiceNumber" name="purchaseInvoiceNumber" 
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+           autocomplete="off" oninput="handleInput(event)">
+      </div>
+
+      <div class="mb-4">
+        <label for="dateOfPurchase" class="block text-lg font-medium text-gray-700">Date of Purchase</label>
+        <input type="date" id="dateOfPurchase" name="dateOfPurchase"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+           oninput="handleInput(event)">
+      </div>
+
+      <!-- Items Table -->
+      <div class="mb-4">
+  <h3 class="text-xl font-semibold">Items</h3>
+
+  <div class="overflow-x-auto">
+    <table class="text-sm min-w-full table-auto mt-4 border border-gray-300">
+          <thead>
+            <tr>
+              <th class="px-4 py-2 border">Product Name</th>
+              <th class="px-4 py-2 border">Quantity</th>
+              <th class="px-4 py-2 border">Piece</th>
+              <th class="px-4 py-2 border">Piece In Ctn</th>
+              <th class="px-4 py-2 border">Purchase Amount</th>
+              <th class="px-4 py-2 border">Sale Price 1</th>
+              <th class="px-4 py-2 border">Sale Price 2</th>
+              <th class="px-4 py-2 border">Sale Price 3</th>
+              <th class="px-4 py-2 border">Sale Price 4</th>
+              <th class="px-4 py-2 border">Sale Price 5</th>
+              <th class="px-4 py-2 border">Total Amount</th>
+              <th class="px-4 py-2 border">Expiry Date</th>
+              <th class="px-4 py-2 border"></th>
+            </tr>
+          </thead>
+          <tbody id="editItemsList">
+            <tr>
+              
+            </tr>
+          </tbody>
+        </table>
+        
+        <button type="button" class="mt-4 bg-green-500 text-white px-4 py-2 rounded-md" onclick="addEditItemRow()">Add Item</button>
+      </div>
+
+      <!-- Total purchase Amount and Paid Status -->
+      <div class="mb-4">
+        <label for="totalPurchaseAmount" class="block text-lg font-medium text-gray-700">Total Purchase Amount</label>
+        <input type="number" id="totalPurchaseAmount" name="totalPurchaseAmount"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md" readonly>
+      </div>
+
+      <!-- Total Paid Amount and Paid Status -->
+      <div class="mb-4">
+        <label for="totalPaidAmount" class="block text-lg font-medium text-gray-700">Total Paid Amount</label>
+        <input type="number" id="totalPaidAmount" name="totalPaidAmount"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md" required oninput="handleInput(event)" min="0"
+          autocomplete="off" value="0">
+      </div>
+
+              <!-- Submit Button -->
+              <div>
+                <button id="submit" type="submit"
+                  class="w-full bg-blue-600 border text-white py-3 rounded-lg shadow hover:bg-blue-700 transition">
+                  Update
+                </button> 
+              </div>
+</form>
+  </div> 
+    </main>
+
+  <!-- JavaScript -->
+
+  <script src="./script/logout.js"></script>
+  <script src="./script/editPurchase.js"></script>
+  <script src="./script/validation.js" defer></script>
+</body>
+</html>

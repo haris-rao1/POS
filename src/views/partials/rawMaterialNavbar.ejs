@@ -1,0 +1,45 @@
+<aside id="sidebar" class="fixed z-50 overflow-y-auto top-0 left-0 w-64 h-full p-6 transition-colors duration-300 ease-in-out shadow-lg bg-gray-800 lg:relative lg:translate-x-0">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-white"><a href="/main">SoftLogic Lab</a></h2>
+    <button id="closeSidebar" class="text-white m-2 text-2xl lg:hidden">×</button>
+  </div>
+  <nav class="space-y-2">
+    <a href="/rawMaterial/addRawItem" class="sidebar-link" data-color="bg-green-800">Add Raw Material</a>
+  
+    <a href="/rawMaterial/rawItemStock" class="sidebar-link" data-color="bg-red-700">Raw Stock</a>
+
+    <a href="/rawMaterial/targetProducts" class="sidebar-link" data-color="bg-purple-700">Target Products</a>
+    
+    <a href="/rawMaterial/productionTicket" class="sidebar-link" data-color="bg-blue-700">Production Ticket</a>
+
+    <a href="/rawMaterial/confirmProduction" class="sidebar-link" data-color="bg-orange-700">Confirm Production</a>
+
+    <a id="logoutBtn" class="sidebar-link bg-gray-700">Logout</a>
+  </nav>
+</aside>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+  const sidebar = document.getElementById("sidebar");
+  sidebar.classList.add("-translate-x-full");
+  
+  const openSidebarBtn = document.getElementById("openSidebar");
+  const closeSidebarBtn = document.getElementById("closeSidebar");
+  const expensesMenu = document.getElementById("expensesMenu");
+  const arrow = document.getElementById("arrow");
+  const links = document.querySelectorAll(".sidebar-link");
+
+  // Sidebar open/close on mobile
+  openSidebarBtn.addEventListener("click", () => {
+    sidebar.classList.remove("-translate-x-full");
+    sidebar.classList.add("overflow-y-auto");
+    openSidebarBtn.classList.add("hidden");
+  });
+
+  closeSidebarBtn.addEventListener("click", () => {
+    sidebar.classList.add("-translate-x-full");
+    openSidebarBtn.classList.remove("hidden");
+  });
+});
+</script>

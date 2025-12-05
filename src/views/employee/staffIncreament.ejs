@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Bakery</title>
+  <link rel="stylesheet" href="/output.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class=" min-h-screen flex flex-col">
+  <!-- Navbar include -->
+   <%- include('../partials/employeeNavbar.ejs') %>
+
+  <!-- Main Content -->
+    <main class="flex-1 md:grid md:grid-cols-2 gap-3 p-6 bg-gradient-to-br from-blue-100 to-indigo-200  overflow-auto">
+    <div>
+        <!-- Responsive Form -->
+        <form id="incrementForm" class="w-full  p-4 md:p-6 bg-white rounded-xl shadow space-y-6">
+      <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Staff Increament</h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+              <label for="empId" class="block text-sm font-medium text-gray-700">Employee ID</label>
+          <input type="number" id="empId" placeholder="Enter ID"
+            class="mt-1 w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 px-3 py-2" />
+        </div>
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">Employee Name</label>
+          <input type="text" id="name" placeholder="Name" readonly
+            class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+        </div>
+        <div>
+            <label for="designation" class="block text-sm font-medium text-gray-700">Designation</label>
+            <input type="text" id="designation" placeholder="Designation" readonly
+              class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+          </div>
+
+        <div>
+            <label for="salaryAmount" class="block text-sm font-medium text-gray-700"> Salary Amount</label>
+            <input type="number" id="salaryAmount" placeholder="Amount"  readonly
+            class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+        </div>
+    </div>
+    <div>
+        <label for="incrementAmount" class="block text-sm font-medium text-gray-700"> Increament Amount</label>
+        <input type="number" id="incrementAmount" placeholder="Amount" 
+        class="mt-1 w-full bg-gray-100 border-gray-300 rounded-md shadow-sm px-3 py-2 text-gray-700" />
+    </div>
+      <div class="flex justify-end">
+        <button type="submit"
+          class="bg-blue-600 text-white px-6 py-2 rounded-md shadow hover:bg-blue-700 transition-all">
+         Add Increament
+        </button>
+      </div>
+    </form>
+</div>
+    <div id="incrementHistory" class="w-full  p-4 md:p-6 bg-white rounded-xl shadow space-y-6">
+        <h2 class="text-xl font-semibold text-gray-800 border-b pb-2">Increment History</h2>
+    </div>
+</main>
+
+  <!-- Scripts --> 
+  <script src="../script/employee/staffIncreament.js"></script>
+
+  <script src="../script/logout.js"></script>
+</body>
+  
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Super Bakery</title>
+  <link rel="stylesheet" href="/output.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    .tech-gradient {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 ">
+
+
+  <!-- Navbar include -->
+  <%- include('../partials/employeeNavbar.ejs') %>
+
+  <!-- Main Section -->
+  <main class=" justify-center items-start px-4 pt-10 pb-20 bg-gradient-to-br from-blue-100 to-indigo-200 ">
+    <div class="bg-white p-8 rounded-2xl shadow-lg">
+
+      <!-- Form Title -->
+      <h1 class="text-4xl rounded-md font-bold mb-6 text-center tech-gradient bg-clip-text text-transparent">
+        Add New Staff Member
+      </h1>
+
+      <!-- Form -->
+      <form id="employee-form" method="POST" action="/addEmployee" class="md:grid md:grid-cols-3 gap-4  justify-center items-center">
+
+        <!-- photo Input -->
+        <div class=" flex flex-col items-center gap-4 ">
+          <label for="photo"
+              class="cursor-pointer bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold py-3 px-6 rounded-full border-dashed border-2 border-blue-300 transition-all duration-300 ease-in-out transform hover:scale-105 text-center">
+              <div class="mt-2 w-32 h-32 rounded-full overflow-hidden border-4 border-blue-200 shadow-lg">
+                  <img id="imagePreview" src="/profile.jpg" class="w-full h-full object-cover">
+              </div>
+              <span class="block">Upload Photo</span>
+              <input type="file" id="photo" name="photo" accept="image/*" class="hidden"
+                  onchange="previewImage(event)">
+          </label>
+      </div>
+     
+        <!-- Name -->
+        <div class="mb-4">
+          <label for="name" class="block text-sm font-medium text-gray-700"> Name</label>
+          <input type="text" id="name" name="name" placeholder="Employee Name"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required autocomplete="off" />
+        </div>
+        <!-- fatherName -->
+        <div class="mb-4">
+          <label for="fatherName" class="block text-sm font-medium text-gray-700">Father Name</label>
+          <input type="text" id="fatherName" name="fatherName" placeholder="Father Name"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required autocomplete="off" />
+        </div>
+        <!-- qualification -->
+        <div class="mb-4">
+          <label for="qualification" class="block text-sm font-medium text-gray-700">Qualification</label>
+          <input type="text" id="qualification" name="qualification" placeholder="Qualification"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+             autocomplete="off" />
+        </div>
+          <!-- gender -->
+          <div class="mb-4">
+            <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+            <select id="gender" name="gender"  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required autocomplete="off">
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+          </select>
+          </div>
+          <!-- CNIC -->
+        <div class="mb-4">
+          <label for="cnic" class="block text-sm font-medium text-gray-700">CNIC</label>
+          <input type="text" id="cnic" name="cnic" placeholder="CNIC"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+             autocomplete="off" />
+        </div>  
+        
+        <!-- Role -->
+        <div class="mb-4">
+          <label for="role" class="block text-sm font-medium text-gray-700">Role</label>
+          <select id="role" name="role"  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          required autocomplete="off">
+          <option value="Accountant">Accountant</option>
+          <option value="Worker">Worker</option>
+          <option value="OfficeBoy">Office Boy</option>
+          <option value="SecurityGuard">Security Guard</option>
+          <option value="Cleaner">Cleaner</option>
+          <option value="Driver">Driver</option>
+            <option value="Other">Other</option>
+            </select>
+          </div>
+           <!-- dateOfJoining -->
+        <div class="mb-4">
+          <label for="dateOfJoining" class="block text-sm font-medium text-gray-700">Date Of Joining</label>
+          <input type="date" id="dateOfJoining" name="dateOfJoining" placeholder="e.g. Teacher"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          required autocomplete="off" />
+        </div>
+
+        <!-- Contact -->
+        <div class="mb-4">
+          <label for="contact1" class="block text-sm font-medium text-gray-700">Contact Number</label>
+          <input type="tel" id="contact1" name="contact1" placeholder="03XX-XXXXXXX"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+             autocomplete="off" oninput="handleInput(event)"/>
+        </div>
+        <!-- Address -->
+        <div class="mb-4">
+          <label for="address" class="block text-sm font-medium text-gray-700">Address </label>
+          <input type="tel" id="address" name="address" placeholder="e.g A Block,Okara"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+             autocomplete="off" oninput="handleInput(event)"/>
+        </div>
+
+        <!-- Salary -->
+        <div class="mb-4">
+          <label for="salaryAmount" class="block text-sm font-medium text-gray-700">Monthly Salary (Rs.)</label>
+          <input type="number" id="salaryAmount" name="salaryAmount" placeholder="Salary Amount"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required />
+        </div>
+
+        <!-- Submit -->
+        <div >
+          <button type="submit" id="submitButton"
+             class="w-full tech-gradient text-white py-3 rounded-lg shadow hover:opacity-90 transition">
+            Add Staff Member
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- JS Scripts -->
+
+  <script src="../script/employee/addEmployee.js"></script>
+  <script src="../script/logout.js"></script>
+</body>
+</html>

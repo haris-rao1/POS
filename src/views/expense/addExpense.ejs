@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Future School System</title>
+  <link rel="stylesheet" href="/output.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-100 to-indigo-200 min-h-screen flex flex-col">
+
+  <!-- Navbar include -->
+  <%- include('../partials/expenseNavbar.ejs') %>
+
+  <!-- Main Content -->
+  <main class=" travel-report-bg min-h-screen text-blue-700 overflow-auto">
+    <h2 class="text-4xl font-bold mb-6 text-center">Add Expense</h2>
+    <form id="expenseForm" class=" m-4 bg-white grid grid-cols-1 md:grid-cols-2 gap-2 p-6 rounded-lg shadow-md relative">
+<div >
+
+  <!-- Date -->
+  <label for="date" class="block text-sm font-medium mb-1">Date:</label>
+  <input
+  type="date"
+  id="date"
+  name="date"
+  required
+  class="w-full border-2 border-blue-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 text-black focus:outline-none transition-all shadow-sm"
+  />
+</div>
+
+<!--Expense Category -->
+  <div >
+    <label for="expenseCategory" class="block text-sm font-medium mt-4 mb-1">Expense Category:</label>
+<select
+  id="expenseCategory"
+  name="expenseCategory"
+  required
+  onchange="fetchAndPopulateSubCategories(this.value)"
+  class="w-full border-2 border-blue-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 text-black focus:outline-none transition-all shadow-sm"
+>
+  <option value="">-- Select Expense Category --</option>
+  <!-- Options will be added dynamically using JavaScript -->
+</select>
+  </div>  
+  <div >
+    <!-- SubCategory Select -->
+    <label for="subCategory" class="block text-sm font-medium mt-4 mb-1">Subcategory:</label>
+    <select
+    name="subCategory"
+    id="subCategory"
+    class="w-full border-2 border-blue-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 text-black focus:outline-none transition-all shadow-sm"
+    >
+    <!-- options are dynamically inserted -->
+  </select>
+</div>
+  
+<div >
+      <!-- Amount -->
+      <label for="amount" class="block text-sm font-medium mt-4 mb-1">Amount:</label>
+      <input
+        type="number"
+        id="amount"
+        name="amount"
+        required
+        min="0"
+        class="w-full border-2 border-blue-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 text-black focus:outline-none transition-all shadow-sm"
+      />
+</div>
+<div >
+  <!-- Description -->
+  <label for="description" class="block text-sm font-medium mt-4 mb-1">Description:</label>
+  <textarea
+  id="description"
+  name="description"
+  class="w-full border-2 border-blue-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 text-black focus:outline-none transition-all shadow-sm"
+  ></textarea>
+</div>
+  
+<div class="md:col-span-2  flex justify-center items-center">
+  <div>
+    <!-- Submit -->
+    <button
+    type="submit"
+    class="mt-6  bg-blue-500 hover:bg-blue-700 text-white text-lg px-6 p-3 rounded-md w-full font-semibold transition-colors"
+    >
+    Add Expense
+  </button>
+</div>
+</div>
+    </form>
+  </main>
+ <script src="../script/expense/addExpense.js"></script>
+ <script src="../script/logout.js"></script>
+ <script src="../script/expense/loadExpenseCategory.js"></script>
+</body>
+</html>

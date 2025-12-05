@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | SoftLogic Lab</title>
+  <link rel="stylesheet" href="/output.css">
+   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="32x32">
+   <script src="https://cdn.jsdelivr.net/npm/qz-tray@2.2.5/qz-tray.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/extraStylingClasses.css">
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen flex">
+
+ <!-- Sidebar -->
+  <div class="text-white min-h-screen flex flex-col">
+    <%- include('../partials/rawMaterialNavbar.ejs') %>
+     <!-- Add this open button somewhere in your mobile header -->
+<button id="openSidebar" class="lg:hidden fixed top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded">☰</button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 sm:p-6 bg-white min-h-screen overflow-auto">
+      <h1 class="text-2xl font-bold mb-6">Generate Report</h1>
+      
+      <!-- Details Overlay Modal -->
+      <div id="detailsOverlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0 p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold">Purchase Details</h2>
+            <button onclick="closeDetails()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+          </div>
+          <div id="detailsContainer"></div>
+        </div>
+      </div>
+      <!-- Report Filters -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
+<!-- Item Name -->
+<div class="relative">
+          <label class="label">Item Name</label>
+          <input type="text" id="productName" name="productName"
+            placeholder="Enter item name" required autocomplete="off"
+            class="inputField" oninput="filterSuggestions(event)" />
+          <ul
+                    class="suggestions-list z-10 absolute w-1/5 bg-white border border-gray-200 rounded-lg shadow-md mt-1 hidden">
+                  </ul>
+        </div>
+
+<!-- Contact Number Input -->
+<div class="hidden" >
+  <label for="contact1" class="label">Contact No</label>
+  <input 
+    type="text" 
+    id="contact1" 
+    name="contact1" 
+    autocomplete="off"
+    class="inputField"  
+    placeholder="03XX-XXXXXXX" 
+    oninput="handleInput(event)">
+</div>
+
+<div class="hidden">
+          <label for="address" class="label">Address</label>
+          <input type="text" id="address" name="address" readonly
+            class="inputField"
+            autocomplete="off" oninput="handleInput(event)">
+        </div>
+ <div>
+          <label for="supplierName" class="label">Supplier Name</label>
+          <input type="text" id="supplierName" name="supplierName"
+            class="inputField"
+            autocomplete="off" oninput="handleInput(event)">
+            <ul id="suggestionList1"
+          class="absolute z-10 w-96 bg-white border border-gray-200 rounded-xl mt-1 shadow-md hidden max-h-60 overflow-y-auto">
+        </ul>
+        </div>
+        <!-- From Date -->
+        <div>
+          <label class="label">From Date</label>
+          <input type="date" id="fromDate" class="inputField">
+        </div>
+        <!-- To Date -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">To Date</label>
+          <input type="date" id="toDate" class="w-full border-2 border-gray-200 rounded-xl py-3 px-4 focus:ring-4 focus:ring-blue-100 focus:border-blue-500 focus:outline-none transition-all shadow-sm">
+        </div>
+      </div>
+
+      <div class="flex space-x-4 mt-4">
+        <button id="filterAll" class="filter-btn bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-400 transition active-btn">
+          All
+        </button>
+        <button id="filterPaid" class="filter-btn bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-400 transition">
+          Paid
+        </button>
+        <button id="filterUnpaid" class="filter-btn bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-400 transition">
+          Unpaid
+        </button>
+      </div>
+      
+
+      <div class="flex justify-center">
+        <button id="generateReport" class="bg-green-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-400 transition-shadow shadow-md hover:shadow-lg">
+          Generate Report
+        </button>
+      </div>
+
+      <div class="flex mt-8 justify-end">
+        <button id="downloadExcel" class="bg-amber-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-amber-400 transition-shadow shadow-md hover:shadow-lg">
+          Download Excel
+        </button>
+      </div>
+      
+      
+
+      <!-- Report Table -->
+      <section class="my-4 overflow-x-auto">
+        <table id="viewTable" class="min-w-full border-collapse border border-gray-300">
+          
+          <tbody id="reportTableBody" class="bg-white"></tbody>
+        </table>
+      </section>
+    </main>
+  
+  
+    <script src="../script/logout.js"></script>
+    <script src="../script/rawMaterial/showPurchases.js"></script>
+   <script src="../script/searchList/getVendorList.js"></script>
+</body>
+</html>
